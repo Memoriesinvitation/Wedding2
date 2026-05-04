@@ -1,0 +1,8 @@
+<svg width="1400" height="920" viewBox="0 0 1400 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="920" rx="42" fill="#F8F3EE"/>
+  <rect x="62" y="62" width="1276" height="796" rx="34" fill="#EBEBED"/>
+  <circle cx="1110" cy="282" r="138" fill="#C8B079"/>
+  <path d="M169 703C315 561 456 486 640 423C805 367 952 252 1117 120V801H146C146 759 153 729 169 703Z" fill="#AFB2A6"/>
+  <path d="M168 627C315 524 431 463 566 416" stroke="#485B46" stroke-width="16" stroke-linecap="round"/>
+  <text x="110" y="146" fill="#4F3F33" font-family="Georgia, serif" font-size="32" letter-spacing="6">CLOSING IMAGE</text>
+</svg>

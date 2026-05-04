@@ -1,0 +1,7 @@
+<svg width="900" height="900" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="900" rx="42" fill="#F8F3EE"/>
+  <rect x="66" y="66" width="768" height="768" rx="32" fill="#EBEBED"/>
+  <circle cx="604" cy="284" r="130" fill="#C8B079"/>
+  <path d="M132 634C248 528 326 484 437 445C557 402 641 314 736 162V766H132V634Z" fill="#485B46"/>
+  <text x="116" y="154" fill="#4F3F33" font-family="Georgia, serif" font-size="32" letter-spacing="6">PHOTO 01</text>
+</svg>

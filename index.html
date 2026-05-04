@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ee">
+  <title>Memories Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header reveal">
+      <p class="eyebrow" data-bind="brandingTag"></p>
+      <button class="sound-pill" id="floatingAudioToggle" type="button" aria-label="Play music">
+        <span class="sound-pill__dot"></span>
+        <span class="sound-pill__label">Sound Off</span>
+      </button>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <template id="hero-template">
+    <section class="hero section">
+      <div class="hero__content reveal">
+        <p class="eyebrow" data-bind="heroEyebrow"></p>
+        <h1 class="hero__title" data-bind="heroTitle"></h1>
+        <p class="hero__subtitle" data-bind="heroSubtitle"></p>
+        <div class="hero__meta">
+          <div>
+            <span class="meta-label">Date</span>
+            <strong data-bind="eventDate"></strong>
+          </div>
+          <div>
+            <span class="meta-label">Location</span>
+            <strong data-bind="eventVenue"></strong>
+          </div>
+        </div>
+        <div class="hero__actions">
+          <a class="button button--primary" data-bind-href="primaryCtaUrl" data-bind="primaryCtaLabel"></a>
+          <a class="button button--secondary" data-bind-href="secondaryCtaUrl" data-bind="secondaryCtaLabel"></a>
+        </div>
+      </div>
+      <div class="hero__visual reveal">
+        <div class="photo-frame photo-frame--arched" data-image="heroImage"></div>
+        <div class="hero__badge">
+          <span class="hero__badge-line" data-bind="countdownLabel"></span>
+          <strong data-bind="eventType"></strong>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="intro-template">
+    <section class="section intro-card reveal">
+      <p class="eyebrow" data-bind="introEyebrow"></p>
+      <h2 class="section-title" data-bind="introTitle"></h2>
+      <p class="lead" data-bind="introMessage"></p>
+    </section>
+  </template>
+
+  <template id="story-template">
+    <section class="section story-grid">
+      <article class="story-card reveal">
+        <p class="eyebrow" data-bind="storyEyebrow"></p>
+        <h2 class="section-title" data-bind="storyTitle"></h2>
+        <p class="story-copy" data-bind="storyText"></p>
+      </article>
+      <article class="message-card reveal">
+        <div class="message-card__ornament" aria-hidden="true"></div>
+        <h3 data-bind="messageTitle"></h3>
+        <p data-bind="messageBody"></p>
+      </article>
+    </section>
+  </template>
+
+  <template id="details-template">
+    <section class="section details-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-bind="detailsEyebrow"></p>
+        <h2 class="section-title" data-bind="detailsTitle"></h2>
+      </div>
+      <div class="details-grid">
+        <article class="detail-card reveal">
+          <span class="detail-card__label">Ceremony</span>
+          <h3 data-bind="ceremonyTitle"></h3>
+          <p data-bind="ceremonyText"></p>
+        </article>
+        <article class="detail-card reveal">
+          <span class="detail-card__label">Celebration</span>
+          <h3 data-bind="celebrationTitle"></h3>
+          <p data-bind="celebrationText"></p>
+        </article>
+        <article class="detail-card reveal">
+          <span class="detail-card__label">Dress Code</span>
+          <h3 data-bind="dressCodeTitle"></h3>
+          <p data-bind="dressCodeText"></p>
+        </article>
+      </div>
+    </section>
+  </template>
+
+  <template id="gallery-template">
+    <section class="section">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-bind="galleryEyebrow"></p>
+        <h2 class="section-title" data-bind="galleryTitle"></h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </template>
+
+  <template id="music-template">
+    <section class="section music-section reveal">
+      <div class="music-section__header">
+        <p class="eyebrow" data-bind="musicEyebrow"></p>
+        <h2 class="section-title" data-bind="musicTitle"></h2>
+      </div>
+      <div class="music-player">
+        <div class="music-player__copy">
+          <p class="music-player__quote" data-bind="musicMessage"></p>
+          <div class="music-player__meta">
+            <span data-bind="musicTrackTitle"></span>
+            <span data-bind="musicTrackArtist"></span>
+          </div>
+        </div>
+        <div class="music-player__controls">
+          <button class="button button--primary" id="playButton" type="button">Play</button>
+          <div class="progress-wrap">
+            <input id="progressBar" type="range" min="0" max="100" value="0" aria-label="Music progress">
+            <div class="progress-time">
+              <span id="currentTime">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+          </div>
+        </div>
+        <audio id="invitationAudio" preload="metadata"></audio>
+      </div>
+    </section>
+  </template>
+
+  <template id="rsvp-template">
+    <section class="section rsvp-section reveal">
+      <div class="section-heading">
+        <p class="eyebrow" data-bind="rsvpEyebrow"></p>
+        <h2 class="section-title" data-bind="rsvpTitle"></h2>
+        <p class="lead lead--small" data-bind="rsvpText"></p>
+      </div>
+      <div class="rsvp-actions">
+        <a class="button button--primary" data-bind-href="rsvpPrimaryUrl" data-bind="rsvpPrimaryLabel"></a>
+        <a class="button button--secondary" data-bind-href="rsvpSecondaryUrl" data-bind="rsvpSecondaryLabel"></a>
+      </div>
+    </section>
+  </template>
+
+  <template id="closing-template">
+    <section class="section closing-section reveal">
+      <div class="photo-frame photo-frame--landscape" data-image="closingImage"></div>
+      <div class="closing-copy">
+        <p class="eyebrow" data-bind="closingEyebrow"></p>
+        <h2 class="section-title" data-bind="closingTitle"></h2>
+        <p class="lead lead--small" data-bind="closingText"></p>
+      </div>
+    </section>
+  </template>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

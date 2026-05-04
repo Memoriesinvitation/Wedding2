@@ -1,0 +1,8 @@
+<svg width="1400" height="840" viewBox="0 0 1400 840" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="840" rx="42" fill="#F8F3EE"/>
+  <rect x="62" y="62" width="1276" height="716" rx="28" fill="#EBEBED"/>
+  <circle cx="1024" cy="256" r="132" fill="#C8B079"/>
+  <path d="M144 633C309 483 442 425 580 402C768 372 927 270 1119 116V714H144V633Z" fill="#485B46"/>
+  <path d="M171 579C318 482 403 448 507 430" stroke="#07332C" stroke-width="14" stroke-linecap="round" stroke-opacity="0.78"/>
+  <text x="108" y="146" fill="#4F3F33" font-family="Georgia, serif" font-size="32" letter-spacing="6">PHOTO 03</text>
+</svg>
