@@ -7,18 +7,37 @@
   <title>Memories Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Allura&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div class="loader-overlay" id="loaderOverlay" aria-live="polite">
+    <div class="loader-card">
+      <span class="loader-kicker" data-bind="loaderEyebrow">You received an invitation</span>
+      <h1 class="loader-title" data-bind="loaderTitle">From Lina &amp; Omar</h1>
+      <p class="loader-text" data-bind="loaderMessage">Opening your invitation...</p>
+      <div class="loader-bloom" aria-hidden="true"></div>
+    </div>
+  </div>
+
   <div class="page-shell">
-    <header class="site-header reveal">
+    <div class="backdrop-garden" id="backdropGarden" aria-hidden="true">
+      <div class="garden-blur garden-blur--left"></div>
+      <div class="garden-blur garden-blur--right"></div>
+      <div class="garden-stem garden-stem--one"></div>
+      <div class="garden-stem garden-stem--two"></div>
+      <div class="petal petal--one"></div>
+      <div class="petal petal--two"></div>
+      <div class="petal petal--three"></div>
+    </div>
+
+    <!-- <header class="site-header reveal">
       <p class="eyebrow" data-bind="brandingTag"></p>
       <button class="sound-pill" id="floatingAudioToggle" type="button" aria-label="Play music">
         <span class="sound-pill__dot"></span>
         <span class="sound-pill__label">Sound Off</span>
       </button>
-    </header>
+    </header> -->
 
     <main id="app"></main>
   </div>
@@ -26,6 +45,7 @@
   <template id="hero-template">
     <section class="hero section">
       <div class="hero__content reveal">
+        <div class="hero__flower hero__flower--left" data-decor="heroBouquet" aria-hidden="true"></div>
         <p class="eyebrow" data-bind="heroEyebrow"></p>
         <h1 class="hero__title" data-bind="heroTitle"></h1>
         <p class="hero__subtitle" data-bind="heroSubtitle"></p>
@@ -45,6 +65,7 @@
         </div>
       </div>
       <div class="hero__visual reveal">
+        <div class="ring-mark" data-decor="ringMark" aria-hidden="true"></div>
         <div class="photo-frame photo-frame--arched" data-image="heroImage"></div>
         <div class="hero__badge">
           <span class="hero__badge-line" data-bind="countdownLabel"></span>
@@ -56,6 +77,7 @@
 
   <template id="intro-template">
     <section class="section intro-card reveal">
+      <div class="corner-bouquet" data-decor="introBouquet" aria-hidden="true"></div>
       <p class="eyebrow" data-bind="introEyebrow"></p>
       <h2 class="section-title" data-bind="introTitle"></h2>
       <p class="lead" data-bind="introMessage"></p>
@@ -120,6 +142,7 @@
         <h2 class="section-title" data-bind="musicTitle"></h2>
       </div>
       <div class="music-player">
+        <div class="music-orbit" data-decor="musicOrnament" aria-hidden="true"></div>
         <div class="music-player__copy">
           <p class="music-player__quote" data-bind="musicMessage"></p>
           <div class="music-player__meta">

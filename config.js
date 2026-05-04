@@ -9,10 +9,18 @@ window.invitationConfig = {
     primaryCtaLabel: "View RSVP",
     primaryCtaUrl: "#rsvp",
     secondaryCtaLabel: "See Details",
-    secondaryCtaUrl: "#details"
+    secondaryCtaUrl: "#details",
+    loaderEyebrow: "You received an invitation",
+    loaderMessage: "Opening your invitation..."
   },
   visibility: {
+    loadingScreen: true,
+    backgroundDecor: true,
     floatingAudioToggle: false,
+    heroBouquet: true,
+    introBouquet: true,
+    ringMark: true,
+    musicOrnament: true,
     heroMeta: true,
     heroPrimaryCta: true,
     heroSecondaryCta: true,
@@ -20,9 +28,12 @@ window.invitationConfig = {
     detailsCeremony: true,
     detailsCelebration: true,
     detailsDressCode: true,
+    musicPlayer: true,
     musicTrackMeta: false,
+    musicProgress: true,
     rsvpSecondaryAction: true,
-    closingImage: true
+    gallerySection: true,
+    closingImage: false
   },
   theme: {
     colors: {
@@ -41,7 +52,8 @@ window.invitationConfig = {
     fonts: {
       heading: "'Cormorant Garamond', serif",
       body: "'Manrope', sans-serif",
-      accent: "'Cormorant Garamond', serif"
+      accent: "'Allura', cursive",
+      ui: "'Marcellus', serif"
     }
   },
   event: {
@@ -79,10 +91,10 @@ window.invitationConfig = {
     eyebrow: "Memories",
     title: "Photo moments",
     items: [
-      { label: "Hero photo", src: "assets/images/hero-main.svg", ratio: "portrait", enabled: true },
-      { label: "Couple photo", src: "assets/images/gallery-01.svg", ratio: "square", enabled: true },
-      { label: "Celebration photo", src: "assets/images/gallery-02.svg", ratio: "portrait", enabled: true },
-      { label: "Venue photo", src: "assets/images/gallery-03.svg", ratio: "landscape", enabled: true }
+      { label: "Hero photo", src: "assets/images/hero.jpeg", ratio: "portrait", enabled: true },
+      { label: "Couple photo", src: "assets/images/gallery-01.jpeg", ratio: "square", enabled: true },
+      { label: "Celebration photo", src: "assets/images/gallery-02.jpeg", ratio: "portrait", enabled: true },
+      { label: "Venue photo", src: "assets/images/gallery-03.svg", ratio: "landscape", enabled: false }
     ]
   },
   rsvp: {
@@ -111,7 +123,7 @@ window.invitationConfig = {
     closing: true
   },
   assets: {
-    heroImage: "assets/images/hero-main.svg",
+    heroImage: "assets/images/hero-main.jpeg",
     closingImage: "assets/images/closing-photo.svg"
   }
 };

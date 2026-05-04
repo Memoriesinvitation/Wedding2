@@ -24,6 +24,7 @@ brand: {
 ```
 
 The hero section uses this single array and builds the main invitation names from it.
+The loading screen also uses the same names automatically.
 
 ### 2. Change the full color palette
 
@@ -66,7 +67,8 @@ theme: {
   fonts: {
     heading: "'Cormorant Garamond', serif",
     body: "'Manrope', sans-serif",
-    accent: "'Cormorant Garamond', serif"
+    accent: "'Allura', cursive",
+    ui: "'Marcellus', serif"
   }
 }
 ```
@@ -87,7 +89,28 @@ Open `config.js` and edit these areas:
 
 You can customize the page for a wedding, birthday, engagement, or any other occasion from there.
 
-### 5. Add or remove page sections easily
+### 5. Loading screen
+
+Open `config.js` and edit:
+
+```js
+brand: {
+  loaderEyebrow: "You received an invitation",
+  loaderMessage: "Opening your invitation..."
+}
+```
+
+Turn it on or off with:
+
+```js
+visibility: {
+  loadingScreen: true
+}
+```
+
+It displays for about 1 second before the main invitation appears.
+
+### 6. Add or remove page sections easily
 
 Open `config.js` and edit:
 
@@ -112,13 +135,19 @@ Examples:
 - Disable music: `music: false`
 - Bring them back later by switching to `true`
 
-### 6. Add or remove sub-blocks inside the page
+### 7. Add or remove sub-blocks and decorative elements
 
 Open `config.js` and edit:
 
 ```js
 visibility: {
+  loadingScreen: true,
+  backgroundDecor: true,
   floatingAudioToggle: true,
+  heroBouquet: true,
+  introBouquet: true,
+  ringMark: true,
+  musicOrnament: true,
   heroMeta: true,
   heroPrimaryCta: true,
   heroSecondaryCta: true,
@@ -126,20 +155,28 @@ visibility: {
   detailsCeremony: true,
   detailsCelebration: true,
   detailsDressCode: true,
+  musicPlayer: true,
   musicTrackMeta: true,
+  musicProgress: true,
   rsvpSecondaryAction: true,
+  gallerySection: true,
   closingImage: true
 }
 ```
 
 Examples:
 
+- Hide the full background flowers and petals: `backgroundDecor: false`
 - Hide the floating sound button: `floatingAudioToggle: false`
+- Hide the rings near the hero image: `ringMark: false`
 - Hide the second hero button: `heroSecondaryCta: false`
 - Hide only the dress code card: `detailsDressCode: false`
+- Hide the entire music player: `musicPlayer: false`
+- Hide only the song title and artist text: `musicTrackMeta: false`
+- Hide only the player progress bar and times: `musicProgress: false`
 - Hide only the second RSVP button: `rsvpSecondaryAction: false`
 
-### 7. Add event images
+### 8. Add event images
 
 Put your images inside:
 
@@ -171,10 +208,11 @@ gallery: {
 
 If an image path is empty, the page will show a soft placeholder label instead.
 If you want to hide a single gallery image without deleting it, change its `enabled` value to `false`.
+This is the easiest way to support 1 photo, 2 photos, or more without forcing a fixed count.
 
 The shipped version already includes soft placeholder SVG artwork, so the page still looks polished before real client images are added.
 
-### 8. Add music
+### 9. Add music
 
 Put your audio file inside:
 
@@ -192,7 +230,7 @@ music: {
 
 If `src` is empty, the music controls stay visible as a template, but playback is disabled.
 
-### 9. Change button links
+### 10. Change button links
 
 Open `config.js` and edit:
 
@@ -239,3 +277,4 @@ If you want to adjust animation timing, open `styles.css` and edit:
 - This version is intentionally generic and reusable.
 - The structure is different from the reference and not copied from it.
 - The music section follows the same soft direction as your inspiration image, but with a new layout and styling.
+- The decorative flowers, petals, rings, and music ornaments are visual layers that can be switched on or off from `config.js`.

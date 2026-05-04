@@ -4,6 +4,7 @@ const app = document.getElementById("app");
 const root = document.documentElement;
 
 applyTheme(config.theme);
+setupLoader();
 renderPage();
 setupRevealAnimations();
 
@@ -23,6 +24,7 @@ function renderPage() {
   const sections = config.sections;
   const visibility = config.visibility || {};
 
+  toggleDisplay(document.getElementById("backdropGarden"), visibility.backgroundDecor !== false);
   toggleDisplay(
     document.getElementById("floatingAudioToggle"),
     sections.music && visibility.floatingAudioToggle !== false
@@ -36,6 +38,7 @@ function renderPage() {
       eventDate: config.event.date,
       eventVenue: config.event.venue
     });
+    toggleDecor(node, visibility);
     toggleDisplay(node.querySelector(".hero__meta"), visibility.heroMeta !== false);
     toggleDisplay(node.querySelector('[data-bind="primaryCtaLabel"]'), visibility.heroPrimaryCta !== false);
     toggleDisplay(node.querySelector('[data-bind="secondaryCtaLabel"]'), visibility.heroSecondaryCta !== false);
@@ -54,6 +57,7 @@ function renderPage() {
       introTitle: config.event.introTitle,
       introMessage: config.event.introMessage
     });
+    toggleDecor(node, visibility);
     app.appendChild(node);
   }
 
@@ -80,7 +84,7 @@ function renderPage() {
     app.appendChild(node);
   }
 
-  if (sections.gallery) {
+  if (sections.gallery && visibility.gallerySection !== false) {
     const node = cloneTemplate("gallery-template");
     fillBindings(node, {
       galleryEyebrow: config.gallery.eyebrow,
@@ -99,7 +103,10 @@ function renderPage() {
       musicTrackTitle: config.music.trackTitle,
       musicTrackArtist: config.music.trackArtist
     });
+    toggleDecor(node, visibility);
+    toggleDisplay(node.querySelector(".music-player"), visibility.musicPlayer !== false);
     toggleDisplay(node.querySelector(".music-player__meta"), visibility.musicTrackMeta !== false);
+    toggleDisplay(node.querySelector(".progress-wrap"), visibility.musicProgress !== false);
     app.appendChild(node);
     setupAudio();
   }
@@ -134,12 +141,16 @@ function renderPage() {
   }
 
   fillBindings(document.body, {
-    brandingTag: config.brand.brandingTag
+    brandingTag: config.brand.brandingTag,
+    loaderEyebrow: config.brand.loaderEyebrow,
+    loaderTitle: `From ${config.brand.names.join(" & ")}`,
+    loaderMessage: config.brand.loaderMessage
   });
 }
 
 function renderGallery(container, items) {
   const visibleItems = items.filter((item) => item.enabled !== false);
+  container.dataset.count = String(visibleItems.length);
 
   if (visibleItems.length === 0) {
     const placeholder = document.createElement("article");
@@ -151,7 +162,8 @@ function renderGallery(container, items) {
 
   visibleItems.forEach((item) => {
     const card = document.createElement("article");
-    card.className = `gallery-card gallery-card--${item.ratio} reveal`;
+    const ratioClass = visibleItems.length <= 2 ? "gallery-card--balanced" : `gallery-card--${item.ratio}`;
+    card.className = `gallery-card ${ratioClass} reveal`;
     setImage(card, item.src, item.label);
     container.appendChild(card);
   });
@@ -236,10 +248,40 @@ function setupRevealAnimations() {
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 }
 
+function setupLoader() {
+  const overlay = document.getElementById("loaderOverlay");
+
+  if (!overlay) {
+    return;
+  }
+
+  fillBindings(overlay, {
+    loaderEyebrow: config.brand.loaderEyebrow,
+    loaderTitle: `From ${config.brand.names.join(" & ")}`,
+    loaderMessage: config.brand.loaderMessage
+  });
+
+  if (config.visibility?.loadingScreen === false) {
+    overlay.hidden = true;
+    document.body.classList.add("is-loaded");
+    return;
+  }
+
+  window.setTimeout(() => {
+    overlay.classList.add("is-hidden");
+    document.body.classList.add("is-loaded");
+  }, 1000);
+}
+
 function setImage(element, src, label) {
   if (!element) {
     return;
   }
+
+  element.classList.remove("is-placeholder");
+  element.classList.remove("has-image");
+  element.style.backgroundImage = "";
+  element.replaceChildren();
 
   if (src) {
     element.style.backgroundImage = `linear-gradient(rgba(248, 243, 238, 0.12), rgba(248, 243, 238, 0.22)), url("${src}")`;
@@ -298,4 +340,11 @@ function toggleDisplay(element, shouldShow) {
   }
 
   element.hidden = !shouldShow;
+}
+
+function toggleDecor(scope, visibility) {
+  scope.querySelectorAll("[data-decor]").forEach((element) => {
+    const key = element.dataset.decor;
+    toggleDisplay(element, visibility[key] !== false);
+  });
 }
